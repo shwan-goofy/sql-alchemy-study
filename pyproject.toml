@@ -1,0 +1,19 @@
+[project]
+name = "sql-alchemy-study"
+version = "0.1.0"
+description = "SQLAlchemy ORM 입문 수업 자료 - Python 3.11.9 기반"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0.48",
+    "fastapi==0.135.2",
+    "uvicorn[standard]>=0.42.0",
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
