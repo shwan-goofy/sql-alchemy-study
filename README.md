@@ -55,14 +55,25 @@ ORM을 처음 접하는 사람도 따라올 수 있도록 개념 설명 → 그�
 # 의존성 설치
 uv sync
 
-# 챕터별 예제 실행 (예: ch05)
+# 챕터별 예제 전체 실행 (예: ch05) - 해당 챕터의 모든 데모를 순서대로 실행한다
 uv run python -m ch05.main
+
+# 챕터 내 특정 데모 파일만 실행 (예: ch05의 1단계 예제)
+uv run python -m ch05.step1_fk_only
 
 # 챕터별 테스트 실행 (예: ch05)
 uv run pytest ch05/tests/
 
 # 전체 테스트 실행
 uv run pytest
+```
+
+Ch01~Ch10은 각 챕터 패키지에 `main.py`가 있어 `uv run python -m chNN.main` 한 번으로 해당 챕터의 모든 데모를 순서대로 실행할 수 있다.
+Ch11은 데모 스크립트가 아니라 FastAPI 웹 애플리케이션이므로 실행 방법이 다르다.
+
+```bash
+# Ch11: FastAPI 서버 실행
+uv run uvicorn ch11.main:app --reload
 ```
 
 ## 수업 자료
