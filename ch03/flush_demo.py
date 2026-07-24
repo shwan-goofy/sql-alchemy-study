@@ -11,6 +11,8 @@ def run_demo() -> None:
 
     with SessionLocal() as session:
         session.add(Member(id=1, name="김철수", email="chulsoo@test.com"))
+        session.add(Member(id=2, name="이승환", email="lsh@test.com"))
+
         # commit()을 아직 호출하지 않았다.
         count_before_commit = session.query(Member).count()
         print("commit 전, query 직전 autoflush로 인한 count:", count_before_commit)
