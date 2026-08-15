@@ -34,10 +34,12 @@ def run_demo() -> None:
 
         member = session.get(Member, 1)
         print("등록 직후:", member)
+        print(id(member))
 
         member.age = 21
         session.commit()
         print("수정 직후:", session.get(Member, 1))
+        print(id(member))
 
         session.delete(member)
         session.commit()

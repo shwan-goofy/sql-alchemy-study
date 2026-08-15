@@ -28,7 +28,6 @@ def insert_member(conn: sqlite3.Connection, member_id: int, name: str, age: int)
     )
     conn.commit()
 
-
 def find_member(conn: sqlite3.Connection, member_id: int) -> dict | None:
     cursor = conn.execute(
         "SELECT member_id, name, age FROM member WHERE member_id = ?",
